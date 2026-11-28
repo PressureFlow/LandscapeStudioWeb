@@ -1,13 +1,5 @@
 <?php
-require_once "config/db.php";
 
-$sql = "SELECT p.id, p.title, p.slug, p.description, p.area_sqm, s.name as style_name, pi.image_path from projects p
-left join styles s on p.style_id = s.id 
-left join project_images pi on p.id = pi.project_id and pi.image_type = 'after'
-where p.is_published = 1
-order by p.created_at DESC";
-
-$result = $conn->query($sql);
 ?>
 
 <!DOCTYPE html>
@@ -41,23 +33,12 @@ $result = $conn->query($sql);
     <section class="section">
         <div class="container">
             <h2 class="section-title">Наши услуги</h2>
-            <div class="cards">
+            <div class="cards"> 
                 <div class="card">
-                    <h3>Ландшафтное проектирование</h3>
-                    <p>Создание генплана, дендроплана, чертежей и 3D-визуализации вашего участка.</p>
+                    <h3><?= htmlspecialchars($project['title']) ?></h3>
+                    <p><?= htmlspecialchars($project['description']) ?></p>
                     <a href="#" class="link">Подробнее</a>
                 </div>
-                <div class="card">
-                    <h3>Благоустройство территории</h3>
-                    <p>Мощение дорожек, устройство подпорных стенок, освещение и дренаж.</p>
-                    <a href="#" class="link">Подробнее</a>
-                </div>
-                <div class="card">
-                    <h3>Озеленение и уход</h3>
-                    <p>Посадка растений, устройство газона, система автополива и сезонный уход.</p>
-                    <a href="#" class="link">Подробнее</a>
-                </div>
-                
             </div>
         </div>
     </section>
