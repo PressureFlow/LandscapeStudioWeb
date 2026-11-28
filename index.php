@@ -1,6 +1,21 @@
 <?php
+require_once "config/db.php";
+
+//это для преоктов на index типо неполных карточек
+$projects_sql = "SELECT p.id, p.title, p.slug, p.description, p.area_sqm, s.name as style_name, pi.image_path from projects p
+left join styles s on p.style_id = s.id 
+left join project_images pi on p.id = pi.project_id and pi.image_type = 'after'
+where p.is_published = 1
+order by p.created_at DESC";
+
+$projects_result = $conn->query($projects_sql); 
+
+$services_sql = "SELECT id, title, description, icon_class from services where is_active = 1 order by id ASC";
+
+$services_result = $conn->query($services_sql); 
 
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -34,11 +49,13 @@
         <div class="container">
             <h2 class="section-title">Наши услуги</h2>
             <div class="cards"> 
-                <div class="card">
-                    <h3><?= htmlspecialchars($project['title']) ?></h3>
-                    <p><?= htmlspecialchars($project['description']) ?></p>
-                    <a href="#" class="link">Подробнее</a>
-                </div>
+                <?php while($service = $services_result->fetch_assoc()): ?>
+                <article class="card">
+                    <h3><?= htmlspecialchars($service['title']) ?></h3>
+                    <p><?= htmlspecialchars($service['description']) ?></p>
+                    <a href="services.php?id<?= (int)$service['id'] ?>" class="link">Подробнее -></a>
+                </article>
+                <?php endwhile; ?>
             </div>
         </div>
     </section>
