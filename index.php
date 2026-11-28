@@ -1,3 +1,15 @@
+<?php
+require_once "config/db.php";
+
+$sql = "SELECT p.id, p.title, p.slug, p.description, p.area_sqm, s.name as style_name, pi.image_path from projects p
+left join styles s on p.style_id = s.id 
+left join project_images pi on p.id = pi.project_id and pi.image_type = 'after'
+where p.is_published = 1
+order by p.created_at DESC";
+
+$result = $conn->query($sql);
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -50,10 +62,12 @@
         </div>
     </section>
 
+    <?php include 'portfolio.php'; ?>
+
     <?php include 'request.php'; ?>
 
     <footer class="footer">
-        <p>&copy; 2024 Студия "Сады". Все права защищены.</p>
+        <p>&copy; 2026 Студия "Сады". Все права защищены.</p>
     </footer>
 
 

@@ -209,7 +209,11 @@ body {
 
 @media (max-width: 767px) {
     .hero h1 {
-        font-size: 46px;
+        font-size: 28px;
+    }
+
+    .hero {
+        padding: 70px 16px;
     }
 
     .nav {
@@ -221,7 +225,7 @@ body {
         gap: 12px;
         padding: 12px;
         padding: 0;
-        background: nonw;
+        background: #2f3b2f;
     }
 
     .nav.open {
