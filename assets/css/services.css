@@ -1,0 +1,119 @@
+.service-detail {
+    min-height: 500px;
+    background: #f4f6f2;
+}
+
+.service-detail-content {
+    max-width: 800px;
+    margin: 40px auto 0;
+    padding: 40px;
+    background: #fff;
+    border: 1px solid #e0e5de;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.service-detail-icon {
+    font-size: 48px;
+    color: #4a7c3f;
+    margin-bottom: 20px;
+}
+
+.service-detail-content h1 {
+    font-size: 32px;
+    margin-bottom: 16px;
+    color: #2f3b2f;
+}
+
+.service-short {
+    font-size: 18px;
+    color: #687368;
+    margin-bottom: 24px;
+}
+
+.service-full {
+    color: #465146;
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.services-description {
+    max-width: 650px;
+    margin: -20px auto 36px;
+    text-align: center;
+    color: #687368;
+    font-size: 16px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.service-card {
+    background: #fff;
+    border: 1px solid #e0e5de;
+    border-radius: 10px;
+    padding: 28px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+}
+
+.service-icon {
+    font-size: 38px;
+    color: #4a7c3f;
+    margin-bottom: 18px;
+}
+
+.service-card h2 {
+    font-size: 20px;
+    color: #2f3b2f;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    font-size: 14px;
+    color: #687368;
+    margin-bottom: 20px;
+}
+
+@media(max-width:900px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .service-detail-content {
+        padding: 24px 18px;
+        margin-top: 25px;
+    }
+
+    .service-detail-content h1 {
+        font-size: 25px;
+    }
+
+    .service-short {
+        font-size: 16px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card {
+        padding: 22px;
+    }
+
+    .services-description {
+        font-size: 14px;
+        margin-top: -20px;
+    }
+}

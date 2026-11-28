@@ -10,7 +10,7 @@ order by p.created_at DESC";
 
 $projects_result = $conn->query($projects_sql); 
 
-$services_sql = "SELECT id, title, description, icon_class from services where is_active = 1 order by id ASC";
+$services_sql = "SELECT id, title, description, icon_class from services where is_active = 1 order by id ASC limit 3";
 
 $services_result = $conn->query($services_sql); 
 
@@ -25,25 +25,11 @@ $services_result = $conn->query($services_sql);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
 <body class="">
-    <header class="header">
-        <div class="container header-inner">
-            <a href="index.php" class="logo">Сады</a>
-            <button class="burger" id="burger" aria_label="Меню">
-                <span></span><span></span><span></span>
-            </button>
-            <nav class="nav" id="nav">
-                <a href="index.php">Главная</a>
-                <a href="portfolio.php">Портфолио</a>
-                <a href="services.php">Услуги</a>
-                <a href="contacts.php">Контакты</a>
-                <a href="admin/login.php" class="btn-outline">Админ-панель</a>
-            </nav>
-        </div>
-    </header>
+    <?php include 'header.php'; ?>
 
     <section class="section">
         <div class="container">
@@ -53,9 +39,12 @@ $services_result = $conn->query($services_sql);
                 <article class="card">
                     <h3><?= htmlspecialchars($service['title']) ?></h3>
                     <p><?= htmlspecialchars($service['description']) ?></p>
-                    <a href="services.php?id<?= (int)$service['id'] ?>" class="link">Подробнее -></a>
+                    <a href="services/service.php?id=<?= (int)$service['id'] ?>" class="link">Подробнее -></a>
                 </article>
                 <?php endwhile; ?>
+            </div>
+            <div class="services-more">
+                <a href="services.php"></a>
             </div>
         </div>
     </section>
@@ -64,9 +53,7 @@ $services_result = $conn->query($services_sql);
 
     <?php include 'request.php'; ?>
 
-    <footer class="footer">
-        <p>&copy; 2026 Студия "Сады". Все права защищены.</p>
-    </footer>
+    <?php include 'footer.php'; ?>
 
 
 
