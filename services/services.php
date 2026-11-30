@@ -20,8 +20,8 @@ if(!$services_result){
 </head>
 <body>
     <?php include '../header.php'; ?>
-
-    <section class="section section-light">
+<main>
+<section class="section section-light">
         <div class="container">
             <h2 class="section-title">Наши услуги</h2>
             <p class="services-description">Мы предлагаем комплексные решения для создания красивых и функциональных ландшафтов.</p>
@@ -39,5 +39,9 @@ if(!$services_result){
             </div>
         </div>
     </section>
+</main>
+    
+
+    <?php include '../footer.php'; ?>
 </body>
 </html>
