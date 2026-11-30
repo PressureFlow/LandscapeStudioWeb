@@ -1,7 +1,7 @@
 <?php
 
 require_once "../includes/auth.php";
-require_once "../../config/database.php";
+require_once "../../config/db.php";
 
 $sql = "SELECT
             p.id,
@@ -30,7 +30,6 @@ if (!$projects) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Управление проектами</title>
-
     <link rel="stylesheet" href="../assets/css/dashboard.css">
 
     <link rel="stylesheet"

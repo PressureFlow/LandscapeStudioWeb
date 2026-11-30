@@ -1,7 +1,7 @@
 <?php
 
 require_once "../includes/auth.php";
-require_once "../../config/database.php";
+require_once "../../config/db.php";
 
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
@@ -23,14 +23,210 @@ if (!$project) {
     die("Проект не найден");
 }
 
-// Создаём CSRF-токен
 if (($_SESSION['csrf_token'] ?? null) === null) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
 $errors = [];
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+// Изменение статуса публикации
+if (
+    $_SERVER['REQUEST_METHOD'] === 'POST' &&
+    ($_POST['action'] ?? '') === 'toggle_publish'
+) {
+    $token = $_POST['csrf_token'] ?? '';
+
+    if (!hash_equals($_SESSION['csrf_token'] ?? '', $token)) {
+        die("Ошибка проверки безопасности");
+    }
+
+    $publish = filter_input(INPUT_POST, 'is_published', FILTER_VALIDATE_INT);
+
+    if (!in_array($publish, [0, 1], true)) {
+        die("Некорректный статус публикации");
+    }
+
+    $stmt = $conn->prepare(
+        "UPDATE projects SET is_published = ? WHERE id = ?"
+    );
+
+    $stmt->bind_param("ii", $publish, $id);
+
+    if ($stmt->execute()) {
+        header("Location: edit.php?id=" . $id . "&published=" . $publish);
+        exit;
+    }
+
+    die("Ошибка изменения статуса публикации");
+}
+
+// Удаление фотографии
+if (
+    $_SERVER['REQUEST_METHOD'] === 'POST' &&
+    ($_POST['action'] ?? '') === 'delete_image'
+) {
+    $token = $_POST['csrf_token'] ?? '';
+
+    if (!hash_equals($_SESSION['csrf_token'] ?? '', $token)) {
+        die("Ошибка проверки безопасности");
+    }
+
+    $image_id = filter_input(INPUT_POST, 'image_id', FILTER_VALIDATE_INT);
+
+    if ($image_id === false || $image_id === null || $image_id <= 0) {
+        die("Некорректный ID фотографии");
+    }
+
+    // Получаем фотографию только текущего проекта
+    $stmt = $conn->prepare(
+        "SELECT image_path
+         FROM project_images
+         WHERE id = ? AND project_id = ?"
+    );
+
+    $stmt->bind_param("ii", $image_id, $id);
+    $stmt->execute();
+
+    $image = $stmt->get_result()->fetch_assoc();
+
+    if (!$image) {
+        die("Фотография не найдена");
+    }
+
+    // Получаем имя файла
+    $file_name = basename($image['image_path']);
+
+    $file_path = __DIR__ . "/../../uploads/projects/" . $file_name;
+
+    // Удаляем файл, если он существует
+    if (is_file($file_path) && !unlink($file_path)) {
+        die("Не удалось удалить файл фотографии");
+    }
+
+    // Удаляем запись из базы
+    $stmt = $conn->prepare(
+        "DELETE FROM project_images
+         WHERE id = ? AND project_id = ?"
+    );
+
+    $stmt->bind_param("ii", $image_id, $id);
+    $stmt->execute();
+
+    header("Location: edit.php?id=" . $id . "&deleted=1");
+    exit;
+}
+
+// фотки
+if (
+    $_SERVER['REQUEST_METHOD'] === 'POST' &&
+    ($_POST['action'] ?? '') === 'upload_images'
+) {
+    $token = $_POST['csrf_token'] ?? '';
+
+    if (!hash_equals($_SESSION['csrf_token'], $token)) {
+        die("Ошибка проверки безопасности");
+    }
+
+    $image_type = $_POST['image_type'] ?? 'gallery';
+
+    $allowed_types = ['before', 'after', 'gallery'];
+
+    if (!in_array($image_type, $allowed_types, true)) {
+        die("Некорректная категория фотографии");
+    }
+
+    if (
+        !isset($_FILES['images']) ||
+        !is_array($_FILES['images']['name']) ||
+        count($_FILES['images']['name']) === 0
+    ) {
+        $errors[] = "Выберите фотографии";
+    } else {
+
+        $upload_dir = __DIR__ . "/../../uploads/projects/";
+
+        if (!is_dir($upload_dir) || !is_writable($upload_dir)) {
+            $errors[] = "Папка для загрузки фотографий недоступна";
+        } else {
+
+            $allowed_mimes = [
+                'image/jpeg' => 'jpg',
+                'image/png' => 'png',
+                'image/webp' => 'webp'
+            ];
+
+            $stmt_image = $conn->prepare(
+                "INSERT INTO project_images
+                (project_id, image_path, image_type)
+                VALUES (?, ?, ?)"
+            );
+
+            $uploaded_count = 0;
+
+            foreach ($_FILES['images']['name'] as $key => $original_name) {
+
+                if ($_FILES['images']['error'][$key] !== UPLOAD_ERR_OK) {
+                    $errors[] = "Ошибка загрузки файла: " . htmlspecialchars($original_name);
+                    continue;
+                }
+
+                $tmp_name = $_FILES['images']['tmp_name'][$key];
+                $file_size = $_FILES['images']['size'][$key];
+
+                if ($file_size > 5 * 1024 * 1024) {
+                    $errors[] = "Файл {$original_name} превышает 5 МБ";
+                    continue;
+                }
+
+                $finfo = finfo_open(FILEINFO_MIME_TYPE);
+                $mime = finfo_file($finfo, $tmp_name);
+                finfo_close($finfo);
+
+                if (
+                    !array_key_exists($mime, $allowed_mimes) ||
+                    getimagesize($tmp_name) === false
+                ) {
+                    $errors[] = "Недопустимый формат файла: " . htmlspecialchars($original_name);
+                    continue;
+                }
+
+                $extension = $allowed_mimes[$mime];
+
+                $file_name = bin2hex(random_bytes(16)) . "." . $extension;
+
+                $destination = $upload_dir . $file_name;
+
+                if (!move_uploaded_file($tmp_name, $destination)) {
+                    $errors[] = "Не удалось сохранить файл";
+                    continue;
+                }
+
+                $image_path = "uploads/projects/" . $file_name;
+
+                $stmt_image->bind_param(
+                    "iss",
+                    $id,
+                    $image_path,
+                    $image_type
+                );
+
+                if ($stmt_image->execute()) {
+                    $uploaded_count++;
+                } else {
+                    unlink($destination);
+                    $errors[] = "Ошибка сохранения фотографии в базе данных";
+                }
+            }
+
+            if ($uploaded_count > 0 && empty($errors)) {
+                header("Location: edit.php?id=" . $id . "&uploaded=1");
+                exit;
+            }
+        }
+    }
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'save_project') {
 
     $token = $_POST['csrf_token'] ?? '';
 
@@ -238,10 +434,77 @@ $styles = $conn->query(
 
         <?php endif; ?>
 
+        <?php if (($_GET['published'] ?? null) === '1'): ?>
+
+    <div class="success-message">
+        Проект опубликован на сайте
+    </div>
+
+<?php elseif (($_GET['published'] ?? null) === '0'): ?>
+
+    <div class="success-message">
+        Проект снят с публикации
+    </div>
+
+<?php endif; ?>
+
 
         <section class="project-form-card">
 
             <h2>Основная информация</h2>
+
+            <div class="publication-box">
+
+    <div>
+        <h3>Статус публикации</h3>
+
+        <?php if ((int)$project['is_published'] === 1): ?>
+
+            <span class="status-badge status-done">
+                Опубликован
+            </span>
+
+        <?php else: ?>
+
+            <span class="status-badge status-new">
+                Черновик
+            </span>
+
+        <?php endif; ?>
+    </div>
+
+    <form method="POST">
+
+        <input type="hidden" name="csrf_token"
+               value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+
+        <input type="hidden" name="action" value="toggle_publish">
+
+        <?php if ((int)$project['is_published'] === 1): ?>
+
+            <input type="hidden" name="is_published" value="0">
+
+            <button type="submit" class="unpublish-button">
+                Снять с публикации
+            </button>
+
+        <?php else: ?>
+
+            <input type="hidden" name="is_published" value="1">
+
+            <button type="submit" class="publish-button">
+                <i class="fa-solid fa-globe"></i>
+                Опубликовать проект
+            </button>
+
+        <?php endif; ?>
+
+    </form>
+
+</div>
+
+
+
 
 
             <?php if (!empty($errors)): ?>
@@ -410,6 +673,151 @@ $styles = $conn->query(
             </form>
 
         </section>
+
+        <section class="project-form-card image-upload-section">
+
+    <h2>Фотографии проекта</h2>
+
+    <?php if (($_GET['uploaded'] ?? null) === '1'): ?>
+
+        <div class="success-message">
+            <i class="fa-solid fa-circle-check"></i>
+            Фотографии успешно загружены
+        </div>
+
+    <?php endif; ?>
+
+    <?php if (($_GET['deleted'] ?? null) === '1'): ?>
+
+        <div class="success-message">
+            <i class="fa-solid fa-circle-check"></i>
+            Фотографии успешна удалена
+        </div>
+
+    <?php endif; ?>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <input type="hidden" name="csrf_token"
+               value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+
+        <input type="hidden" name="action" value="upload_images">
+
+        <div class="form-group">
+
+            <label for="image_type">Категория фотографий</label>
+
+            <select name="image_type" id="image_type">
+
+                <option value="before">До начала работ</option>
+                <option value="after">После завершения работ</option>
+                <option value="gallery">Галерея проекта</option>
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="images">Выберите фотографии</label>
+
+            <input
+                type="file"
+                name="images[]"
+                id="images"
+                accept=".jpg,.jpeg,.png,.webp"
+                multiple
+                required
+            >
+
+            <small>
+                Можно выбрать несколько фотографий. Максимальный размер одной фотографии 5 МБ.
+            </small>
+
+        </div>
+
+        <button type="submit" class="save-button">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            Загрузить фотографии
+        </button>
+
+    </form>
+
+</section>
+
+<?php
+
+$image_sql = "SELECT id, image_path, image_type
+              FROM project_images
+              WHERE project_id = ?
+              ORDER BY sort_order ASC, id DESC";
+
+$image_stmt = $conn->prepare($image_sql);
+$image_stmt->bind_param("i", $id);
+$image_stmt->execute();
+
+$images = $image_stmt->get_result();
+
+?>
+
+<section class="project-form-card">
+
+    <h2>Загруженные фотографии</h2>
+
+    <div class="project-images-grid">
+
+        <?php while ($image = $images->fetch_assoc()): ?>
+
+            <div class="project-image-item">
+
+                <img
+                    src="../../<?= htmlspecialchars($image['image_path']) ?>"
+                    alt="Фотография проекта"
+                >
+
+                <div class="project-image-info">
+
+    <span>
+        <?php
+        $types = [
+            'before' => 'До работ',
+            'after' => 'После работ',
+            'gallery' => 'Галерея'
+        ];
+
+        echo $types[$image['image_type']] ?? 'Галерея';
+        ?>
+    </span>
+
+    <form method="POST"
+          onsubmit="return confirm('Удалить эту фотографию?');">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+
+        <input type="hidden" name="action" value="delete_image">
+
+        <input type="hidden"
+               name="image_id"
+               value="<?= (int)$image['id'] ?>">
+
+        <button type="submit" class="delete-image-button">
+            <i class="fa-solid fa-trash"></i>
+            Удалить
+        </button>
+
+    </form>
+
+</div>
+
+            </div>
+
+        <?php endwhile; ?>
+
+    </div>
+
+</section>
 
     </main>
 
