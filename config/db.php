@@ -1,6 +1,7 @@
 <?php
+require_once __DIR__ . '/app.php';
 
-$host = "localhost";
+$host = "mysql-8.0";
 $user = "root";
 $password = "";
 $database = "landscape_studio";

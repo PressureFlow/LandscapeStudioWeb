@@ -60,8 +60,11 @@ $services_result = $conn->query($services_sql);
                     
                 <article class="portfolio-card" id="portfolio-card" data-url="project.php?id=<?= (int)$project['id'] ?>">
                     <div class="portfolio-image">
-                        <img src="<?= htmlspecialchars($project['image_path'] ?? '') ?>" alt="<?= htmlspecialchars($project['title']) ?>">
-                    </div>
+    <img
+        src="/<?= htmlspecialchars($project['image_path'] ?? '') ?>"
+        alt="<?= htmlspecialchars($project['title']) ?>"
+    >
+</div>
 
                     <div class="portfolio-content">
                         <span class="portfolio-style">

@@ -8,7 +8,7 @@ $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 if ($id === false || $id === null || $id <= 0) {
     die("Некорректный ID проекта");
 }
-
+$extension;
 // Получаем проект
 $sql = "SELECT * FROM projects WHERE id = ?";
 
@@ -346,6 +346,7 @@ $styles = $conn->query(
 ?>
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -354,398 +355,355 @@ $styles = $conn->query(
 
     <link rel="stylesheet" href="../assets/css/dashboard.css">
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body>
 
-<div class="admin-layout">
+    <div class="admin-layout">
 
-    <aside class="sidebar">
+        <aside class="sidebar">
 
-        <div class="sidebar-logo">
-            <i class="fa-solid fa-leaf"></i>
-            LandscapeStudio
-        </div>
-
-        <nav class="sidebar-nav">
-
-            <a href="../index.php">
-                <i class="fa-solid fa-chart-line"></i>
-                Главная
-            </a>
-
-            <a href="../requests/index.php">
-                <i class="fa-solid fa-envelope"></i>
-                Заявки
-            </a>
-
-            <a href="index.php" class="active">
-                <i class="fa-solid fa-image"></i>
-                Проекты
-            </a>
-
-            <a href="../services/index.php">
-                <i class="fa-solid fa-seedling"></i>
-                Услуги
-            </a>
-
-            <a href="../../index.php">
-                <i class="fa-solid fa-globe"></i>
-                На сайт
-            </a>
-
-        </nav>
-
-        <a href="../logout.php" class="sidebar-logout">
-            <i class="fa-solid fa-right-from-bracket"></i>
-            Выйти
-        </a>
-
-    </aside>
-
-
-    <main class="admin-main">
-
-        <header class="admin-header">
-
-            <div>
-                <h1>Редактирование проекта</h1>
-                <p>
-                    Проект №<?= (int)$project['id'] ?>
-                </p>
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-leaf"></i>
+                <span>LandscapeStudio</span>
             </div>
 
-            <a href="index.php" class="view-link">
-                <i class="fa-solid fa-arrow-left"></i>
-                Назад к проектам
-            </a>
+            <nav class="sidebar-nav">
 
-        </header>
+                <a href="../index.php">
+                    <i class="fa-solid fa-house"></i>
+                    Главная
+                </a>
+
+                <a href="../requests/index.php">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    Заявки
+                </a>
+
+                <a href="index.php" class="active">
+                    <i class="fa-solid fa-images"></i>
+                    Проекты
+                </a>
+
+                <a href="../services/index.php">
+                    <i class="fa-solid fa-briefcase"></i>
+                    Услуги
+                </a>
+            </nav>
 
 
-        <?php if (($_GET['updated'] ?? null) === '1'): ?>
+            <div class="sidebar-bottom">
+                <a href="../../index.php">
+                    <i class="fa-solid fa-globe"></i>
+                    На сайт
+                </a>
+
+                <a href="../logout.php" class="sidebar-logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Выйти
+                </a>
+            </div>
+
+
+
+        </aside>
+
+
+        <main class="admin-main">
+
+            <header class="admin-header">
+
+                <div>
+                    <h1>Редактирование проекта</h1>
+                    <p>
+                        Проект №
+                        <?= (int)$project['id'] ?>
+                    </p>
+                </div>
+
+                <a href="index.php" class="view-link">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Назад к проектам
+                </a>
+
+            </header>
+
+
+            <?php if (($_GET['updated'] ?? null) === '1'): ?>
 
             <div class="success-message">
                 <i class="fa-solid fa-circle-check"></i>
                 Проект успешно обновлён
             </div>
 
-        <?php endif; ?>
+            <?php endif; ?>
 
-        <?php if (($_GET['published'] ?? null) === '1'): ?>
+            <?php if (($_GET['published'] ?? null) === '1'): ?>
 
-    <div class="success-message">
-        Проект опубликован на сайте
-    </div>
+            <div class="success-message">
+                Проект опубликован на сайте
+            </div>
 
-<?php elseif (($_GET['published'] ?? null) === '0'): ?>
+            <?php elseif (($_GET['published'] ?? null) === '0'): ?>
 
-    <div class="success-message">
-        Проект снят с публикации
-    </div>
+            <div class="success-message">
+                Проект снят с публикации
+            </div>
 
-<?php endif; ?>
+            <?php endif; ?>
 
 
-        <section class="project-form-card">
+            <section class="project-form-card">
 
-            <h2>Основная информация</h2>
+                <h2>Основная информация</h2>
 
-            <div class="publication-box">
+                <div class="publication-box">
 
-    <div>
-        <h3>Статус публикации</h3>
+                    <div>
+                        <h3>Статус публикации</h3>
 
-        <?php if ((int)$project['is_published'] === 1): ?>
+                        <?php if ((int)$project['is_published'] === 1): ?>
 
-            <span class="status-badge status-done">
-                Опубликован
-            </span>
+                        <span class="status-badge status-done">
+                            Опубликован
+                        </span>
 
-        <?php else: ?>
+                        <?php else: ?>
 
-            <span class="status-badge status-new">
-                Черновик
-            </span>
+                        <span class="status-badge status-new">
+                            Черновик
+                        </span>
 
-        <?php endif; ?>
-    </div>
+                        <?php endif; ?>
+                    </div>
 
-    <form method="POST">
+                    <form method="POST">
 
-        <input type="hidden" name="csrf_token"
-               value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
 
-        <input type="hidden" name="action" value="toggle_publish">
+                        <input type="hidden" name="action" value="toggle_publish">
 
-        <?php if ((int)$project['is_published'] === 1): ?>
+                        <?php if ((int)$project['is_published'] === 1): ?>
 
-            <input type="hidden" name="is_published" value="0">
+                        <input type="hidden" name="is_published" value="0">
 
-            <button type="submit" class="unpublish-button">
-                Снять с публикации
-            </button>
+                        <button type="submit" class="unpublish-button">
+                            Снять с публикации
+                        </button>
 
-        <?php else: ?>
+                        <?php else: ?>
 
-            <input type="hidden" name="is_published" value="1">
+                        <input type="hidden" name="is_published" value="1">
 
-            <button type="submit" class="publish-button">
-                <i class="fa-solid fa-globe"></i>
-                Опубликовать проект
-            </button>
+                        <button type="submit" class="publish-button">
+                            <i class="fa-solid fa-globe"></i>
+                            Опубликовать проект
+                        </button>
 
-        <?php endif; ?>
+                        <?php endif; ?>
 
-    </form>
+                    </form>
 
-</div>
-
+                </div>
 
 
 
 
-            <?php if (!empty($errors)): ?>
+
+                <?php if (!empty($errors)): ?>
 
                 <div class="form-errors">
 
                     <?php foreach ($errors as $error): ?>
 
-                        <p>
-                            <i class="fa-solid fa-circle-exclamation"></i>
-                            <?= htmlspecialchars($error) ?>
-                        </p>
+                    <p>
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <?= htmlspecialchars($error) ?>
+                    </p>
 
                     <?php endforeach; ?>
 
                 </div>
 
-            <?php endif; ?>
+                <?php endif; ?>
 
 
-            <form method="POST">
+                <form method="POST">
 
-                <input
-                    type="hidden"
-                    name="csrf_token"
-                    value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>"
-                >
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
 
-
-                <div class="form-group">
-
-                    <label for="title">Название проекта *</label>
-
-                    <input
-                        type="text"
-                        id="title"
-                        name="title"
-                        value="<?= htmlspecialchars($project['title']) ?>"
-                        required
-                    >
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="slug">URL проекта *</label>
-
-                    <input
-                        type="text"
-                        id="slug"
-                        name="slug"
-                        value="<?= htmlspecialchars($project['slug']) ?>"
-                        required
-                    >
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="description">Описание</label>
-
-                    <textarea
-                        id="description"
-                        name="description"
-                        rows="5"
-                    ><?= htmlspecialchars($project['description'] ?? '') ?></textarea>
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="location">Местоположение</label>
-
-                    <input
-                        type="text"
-                        id="location"
-                        name="location"
-                        value="<?= htmlspecialchars($project['location'] ?? '') ?>"
-                    >
-
-                </div>
-
-
-                <div class="form-row">
 
                     <div class="form-group">
 
-                        <label for="area_sqm">Площадь (м²)</label>
+                        <label for="title">Название проекта *</label>
 
-                        <input
-                            type="number"
-                            id="area_sqm"
-                            name="area_sqm"
-                            min="0"
-                            step="0.01"
-                            value="<?= htmlspecialchars((string)($project['area_sqm'] ?? '')) ?>"
-                        >
+                        <input type="text" id="title" name="title" value="<?= htmlspecialchars($project['title']) ?>"
+                            required>
 
                     </div>
 
 
                     <div class="form-group">
 
-                        <label for="total_cost">Стоимость (₽)</label>
+                        <label for="slug">URL проекта *</label>
 
-                        <input
-                            type="number"
-                            id="total_cost"
-                            name="total_cost"
-                            min="0"
-                            step="0.01"
-                            value="<?= htmlspecialchars((string)($project['total_cost'] ?? '')) ?>"
-                        >
+                        <input type="text" id="slug" name="slug" value="<?= htmlspecialchars($project['slug']) ?>"
+                            required>
 
                     </div>
 
-                </div>
+
+                    <div class="form-group">
+
+                        <label for="description">Описание</label>
+
+                        <textarea id="description" name="description"
+                            rows="5"><?= htmlspecialchars($project['description'] ?? '') ?></textarea>
+
+                    </div>
 
 
-                <div class="form-group">
+                    <div class="form-group">
 
-                    <label for="style_id">Стиль ландшафта</label>
+                        <label for="location">Местоположение</label>
 
-                    <select id="style_id" name="style_id">
+                        <input type="text" id="location" name="location"
+                            value="<?= htmlspecialchars($project['location'] ?? '') ?>">
 
-                        <option value="">Без стиля</option>
+                    </div>
 
-                        <?php while ($style = $styles->fetch_assoc()): ?>
 
-                            <option
-                                value="<?= (int)$style['id'] ?>"
-                                <?= (string)$project['style_id'] === (string)$style['id'] ? 'selected' : '' ?>
-                            >
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="area_sqm">Площадь (м²)</label>
+
+                            <input type="number" id="area_sqm" name="area_sqm" min="0" step="0.01"
+                                value="<?= htmlspecialchars((string)($project['area_sqm'] ?? '')) ?>">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="total_cost">Стоимость (₽)</label>
+
+                            <input type="number" id="total_cost" name="total_cost" min="0" step="0.01"
+                                value="<?= htmlspecialchars((string)($project['total_cost'] ?? '')) ?>">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="style_id">Стиль ландшафта</label>
+
+                        <select id="style_id" name="style_id">
+
+                            <option value="">Без стиля</option>
+
+                            <?php while ($style = $styles->fetch_assoc()): ?>
+
+                            <option value="<?= (int)$style['id'] ?>"
+                                <?=(string)$project['style_id']===(string)$style['id'] ? 'selected' : '' ?>
+                                >
                                 <?= htmlspecialchars($style['name']) ?>
                             </option>
 
-                        <?php endwhile; ?>
+                            <?php endwhile; ?>
 
-                    </select>
+                        </select>
 
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="completed_at">Дата завершения</label>
+
+                        <input type="date" id="completed_at" name="completed_at"
+                            value="<?= htmlspecialchars($project['completed_at'] ?? '') ?>">
+
+                    </div>
+
+
+                    <button type="submit" class="save-button">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Сохранить изменения
+                    </button>
+
+                </form>
+
+            </section>
+
+            <section class="project-form-card image-upload-section">
+
+                <h2>Фотографии проекта</h2>
+
+                <?php if (($_GET['uploaded'] ?? null) === '1'): ?>
+
+                <div class="success-message">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Фотографии успешно загружены
                 </div>
 
+                <?php endif; ?>
 
-                <div class="form-group">
+                <?php if (($_GET['deleted'] ?? null) === '1'): ?>
 
-                    <label for="completed_at">Дата завершения</label>
-
-                    <input
-                        type="date"
-                        id="completed_at"
-                        name="completed_at"
-                        value="<?= htmlspecialchars($project['completed_at'] ?? '') ?>"
-                    >
-
+                <div class="success-message">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Фотографии успешна удалена
                 </div>
 
+                <?php endif; ?>
 
-                <button type="submit" class="save-button">
-                    <i class="fa-solid fa-floppy-disk"></i>
-                    Сохранить изменения
-                </button>
+                <form method="POST" enctype="multipart/form-data">
 
-            </form>
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
 
-        </section>
+                    <input type="hidden" name="action" value="upload_images">
 
-        <section class="project-form-card image-upload-section">
+                    <div class="form-group">
 
-    <h2>Фотографии проекта</h2>
+                        <label for="image_type">Категория фотографий</label>
 
-    <?php if (($_GET['uploaded'] ?? null) === '1'): ?>
+                        <select name="image_type" id="image_type">
 
-        <div class="success-message">
-            <i class="fa-solid fa-circle-check"></i>
-            Фотографии успешно загружены
-        </div>
+                            <option value="before">До начала работ</option>
+                            <option value="after">После завершения работ</option>
+                            <option value="gallery">Галерея проекта</option>
 
-    <?php endif; ?>
+                        </select>
 
-    <?php if (($_GET['deleted'] ?? null) === '1'): ?>
+                    </div>
 
-        <div class="success-message">
-            <i class="fa-solid fa-circle-check"></i>
-            Фотографии успешна удалена
-        </div>
+                    <div class="form-group">
 
-    <?php endif; ?>
+                        <label for="images">Выберите фотографии</label>
 
-    <form method="POST" enctype="multipart/form-data">
+                        <input type="file" name="images[]" id="images" accept=".jpg,.jpeg,.png,.webp" multiple required>
 
-        <input type="hidden" name="csrf_token"
-               value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+                        <small>
+                            Можно выбрать несколько фотографий. Максимальный размер одной фотографии 5 МБ.
+                        </small>
 
-        <input type="hidden" name="action" value="upload_images">
+                    </div>
 
-        <div class="form-group">
+                    <button type="submit" class="save-button">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        Загрузить фотографии
+                    </button>
 
-            <label for="image_type">Категория фотографий</label>
+                </form>
 
-            <select name="image_type" id="image_type">
+            </section>
 
-                <option value="before">До начала работ</option>
-                <option value="after">После завершения работ</option>
-                <option value="gallery">Галерея проекта</option>
-
-            </select>
-
-        </div>
-
-        <div class="form-group">
-
-            <label for="images">Выберите фотографии</label>
-
-            <input
-                type="file"
-                name="images[]"
-                id="images"
-                accept=".jpg,.jpeg,.png,.webp"
-                multiple
-                required
-            >
-
-            <small>
-                Можно выбрать несколько фотографий. Максимальный размер одной фотографии 5 МБ.
-            </small>
-
-        </div>
-
-        <button type="submit" class="save-button">
-            <i class="fa-solid fa-cloud-arrow-up"></i>
-            Загрузить фотографии
-        </button>
-
-    </form>
-
-</section>
-
-<?php
+            <?php
 
 $image_sql = "SELECT id, image_path, image_type
               FROM project_images
@@ -760,25 +718,22 @@ $images = $image_stmt->get_result();
 
 ?>
 
-<section class="project-form-card">
+            <section class="project-form-card">
 
-    <h2>Загруженные фотографии</h2>
+                <h2>Загруженные фотографии</h2>
 
-    <div class="project-images-grid">
+                <div class="project-images-grid">
 
-        <?php while ($image = $images->fetch_assoc()): ?>
+                    <?php while ($image = $images->fetch_assoc()): ?>
 
-            <div class="project-image-item">
+                    <div class="project-image-item">
 
-                <img
-                    src="../../<?= htmlspecialchars($image['image_path']) ?>"
-                    alt="Фотография проекта"
-                >
+                        <img src="../../<?= htmlspecialchars($image['image_path']) ?>" alt="Фотография проекта">
 
-                <div class="project-image-info">
+                        <div class="project-image-info">
 
-    <span>
-        <?php
+                            <span>
+                                <?php
         $types = [
             'before' => 'До работ',
             'after' => 'После работ',
@@ -787,42 +742,38 @@ $images = $image_stmt->get_result();
 
         echo $types[$image['image_type']] ?? 'Галерея';
         ?>
-    </span>
+                            </span>
 
-    <form method="POST"
-          onsubmit="return confirm('Удалить эту фотографию?');">
+                            <form method="POST" onsubmit="return confirm('Удалить эту фотографию?');">
 
-        <input type="hidden"
-               name="csrf_token"
-               value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+                                <input type="hidden" name="csrf_token"
+                                    value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
 
-        <input type="hidden" name="action" value="delete_image">
+                                <input type="hidden" name="action" value="delete_image">
 
-        <input type="hidden"
-               name="image_id"
-               value="<?= (int)$image['id'] ?>">
+                                <input type="hidden" name="image_id" value="<?= (int)$image['id'] ?>">
 
-        <button type="submit" class="delete-image-button">
-            <i class="fa-solid fa-trash"></i>
-            Удалить
-        </button>
+                                <button type="submit" class="delete-image-button">
+                                    <i class="fa-solid fa-trash"></i>
+                                    Удалить
+                                </button>
 
-    </form>
+                            </form>
 
-</div>
+                        </div>
 
-            </div>
+                    </div>
 
-        <?php endwhile; ?>
+                    <?php endwhile; ?>
+
+                </div>
+
+            </section>
+
+        </main>
 
     </div>
 
-</section>
-
-    </main>
-
-</div>
-
 </body>
-</html>
 
+</html>

@@ -53,36 +53,37 @@ if (!$services) {
             <nav class="sidebar-nav">
 
                 <a href="../index.php">
-                    <i class="fa-solid fa-chart-line"></i>
+                    <i class="fa-solid fa-house"></i>
                     Главная
                 </a>
 
                 <a href="../requests/index.php">
-                    <i class="fa-solid fa-envelope"></i>
+                    <i class="fa-solid fa-clipboard-list"></i>
                     Заявки
                 </a>
 
                 <a href="../projects/index.php">
-                    <i class="fa-solid fa-image"></i>
+                    <i class="fa-solid fa-images"></i>
                     Проекты
                 </a>
 
                 <a href="index.php" class="active">
-                    <i class="fa-solid fa-seedling"></i>
+                    <i class="fa-solid fa-briefcase"></i>
                     Услуги
                 </a>
+            </nav>
+            <div class="sidebar-bottom">
 
                 <a href="../../index.php">
                     <i class="fa-solid fa-globe"></i>
                     На сайт
                 </a>
 
-            </nav>
-
-            <a href="../logout.php" class="sidebar-logout">
-                <i class="fa-solid fa-right-from-bracket"></i>
-                Выйти
-            </a>
+                <a href="../logout.php" class="sidebar-logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Выйти
+                </a>
+            </div>
 
         </aside>
 

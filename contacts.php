@@ -1,5 +1,4 @@
-<?php ?>
-
+<?php require_once "config/db.php"; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,7 +9,7 @@
     <link rel="stylesheet" href="assets/css/contacts.css">
 </head>
 <body>
-    <?php include 'header.php'; ?>
+    <?php require_once PROJECT_ROOT . '/header.php'; ?>
     <main>
         <section class="contacts-section">
             <div class="container">
@@ -71,6 +70,6 @@
             </div>
         </section>
     </main>
-    <?php include 'footer.php'; ?>
+    <?php require_once PROJECT_ROOT . '/footer.php'; ?>
 </body>
 </html>

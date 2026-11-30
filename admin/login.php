@@ -58,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <title>Вход в админ-панель</title>
 
-    <link rel="stylesheet" href=".assets/css/admin.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
 </head>
 
 <body>
