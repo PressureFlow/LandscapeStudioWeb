@@ -1,7 +1,10 @@
 <?php
 
 require_once "../includes/auth.php";
-require_once "../../config/database.php";
+require_once "../../config/db.php";
+if (($_SESSION['csrf_token'] ?? null) === null) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
 
 $sql = "SELECT
             id,
@@ -24,6 +27,7 @@ if (!$services) {
 
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -32,103 +36,110 @@ if (!$services) {
 
     <link rel="stylesheet" href="../assets/css/dashboard.css">
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body>
 
-<div class="admin-layout">
+    <div class="admin-layout">
 
-    <aside class="sidebar">
+        <aside class="sidebar">
 
-        <div class="sidebar-logo">
-            <i class="fa-solid fa-leaf"></i>
-            LandscapeStudio
-        </div>
-
-        <nav class="sidebar-nav">
-
-            <a href="../index.php">
-                <i class="fa-solid fa-chart-line"></i>
-                Главная
-            </a>
-
-            <a href="../requests/index.php">
-                <i class="fa-solid fa-envelope"></i>
-                Заявки
-            </a>
-
-            <a href="../projects/index.php">
-                <i class="fa-solid fa-image"></i>
-                Проекты
-            </a>
-
-            <a href="index.php" class="active">
-                <i class="fa-solid fa-seedling"></i>
-                Услуги
-            </a>
-
-            <a href="../../index.php">
-                <i class="fa-solid fa-globe"></i>
-                На сайт
-            </a>
-
-        </nav>
-
-        <a href="../logout.php" class="sidebar-logout">
-            <i class="fa-solid fa-right-from-bracket"></i>
-            Выйти
-        </a>
-
-    </aside>
-
-
-    <main class="admin-main">
-
-        <header class="admin-header">
-
-            <div>
-                <h1>Услуги</h1>
-                <p>Управление услугами ландшафтной студии</p>
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-leaf"></i>
+                LandscapeStudio
             </div>
 
-            <a href="add.php" class="add-button">
-                <i class="fa-solid fa-plus"></i>
-                Добавить услугу
+            <nav class="sidebar-nav">
+
+                <a href="../index.php">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Главная
+                </a>
+
+                <a href="../requests/index.php">
+                    <i class="fa-solid fa-envelope"></i>
+                    Заявки
+                </a>
+
+                <a href="../projects/index.php">
+                    <i class="fa-solid fa-image"></i>
+                    Проекты
+                </a>
+
+                <a href="index.php" class="active">
+                    <i class="fa-solid fa-seedling"></i>
+                    Услуги
+                </a>
+
+                <a href="../../index.php">
+                    <i class="fa-solid fa-globe"></i>
+                    На сайт
+                </a>
+
+            </nav>
+
+            <a href="../logout.php" class="sidebar-logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Выйти
             </a>
 
-        </header>
+        </aside>
 
 
-        <section class="admin-table-section">
+        <main class="admin-main">
+            <?php if (($_GET['deleted'] ?? null) === '1'): ?>
 
-            <div class="table-header">
-                <h2>Все услуги</h2>
-
-                <span>
-                    Всего: <?= $services->num_rows ?>
-                </span>
+            <div class="success-message">
+                Услуга успешно удалена!
             </div>
 
-            <div class="table-responsive">
+            <?php endif; ?>
 
-                <table class="admin-table">
+            <header class="admin-header">
 
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Иконка</th>
-                            <th>Название</th>
-                            <th>Описание</th>
-                            <th>Статус</th>
-                            <th>Действия</th>
-                        </tr>
-                    </thead>
+                <div>
+                    <h1>Услуги</h1>
+                    <p>Управление услугами ландшафтной студии</p>
+                </div>
 
-                    <tbody>
+                <a href="add.php" class="add-button">
+                    <i class="fa-solid fa-plus"></i>
+                    Добавить услугу
+                </a>
 
-                        <?php while ($service = $services->fetch_assoc()): ?>
+            </header>
+
+
+            <section class="admin-table-section">
+
+                <div class="table-header">
+                    <h2>Все услуги</h2>
+
+                    <span>
+                        Всего:
+                        <?= $services->num_rows ?>
+                    </span>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Иконка</th>
+                                <th>Название</th>
+                                <th>Описание</th>
+                                <th>Статус</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <?php while ($service = $services->fetch_assoc()): ?>
 
                             <tr>
 
@@ -152,15 +163,15 @@ if (!$services) {
 
                                     <?php if ((int)$service['is_active'] === 1): ?>
 
-                                        <span class="status-badge status-done">
-                                            Активна
-                                        </span>
+                                    <span class="status-badge status-done">
+                                        Активна
+                                    </span>
 
                                     <?php else: ?>
 
-                                        <span class="status-badge status-new">
-                                            Скрыта
-                                        </span>
+                                    <span class="status-badge status-new">
+                                        Скрыта
+                                    </span>
 
                                     <?php endif; ?>
 
@@ -168,28 +179,42 @@ if (!$services) {
 
                                 <td>
 
-                                    <a href="edit.php?id=<?= (int)$service['id'] ?>"
-                                       class="view-link">
+                                    <a href="edit.php?id=<?= (int)$service['id'] ?>" class="view-link">
                                         Редактировать
                                     </a>
+
+                                    <form action="delete.php" method="POST"
+                                        onsubmit="return confirm('Вы действительно хотите удалить эту услугу?');">
+
+                                        <input type="hidden" name="csrf_token"
+                                            value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+
+                                        <input type="hidden" name="id" value="<?= (int)$service['id'] ?>">
+
+                                        <button type="submit" class="delete-button">
+                                            Удалить
+                                        </button>
+
+                                    </form>
 
                                 </td>
 
                             </tr>
 
-                        <?php endwhile; ?>
+                            <?php endwhile; ?>
 
-                    </tbody>
+                        </tbody>
 
-                </table>
+                    </table>
 
-            </div>
+                </div>
 
-        </section>
+            </section>
 
-    </main>
+        </main>
 
-</div>
+    </div>
 
 </body>
+
 </html>

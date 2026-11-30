@@ -2,9 +2,10 @@
 require_once "../includes/auth.php";
 require_once "../../config/db.php";
 
+// Получаем фильтр статуса
 $status = $_GET['status'] ?? '';
 
-
+// Формируем запрос
 $sql = "SELECT
             r.id,
             r.name,

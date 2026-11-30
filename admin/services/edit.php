@@ -1,7 +1,7 @@
 <?php
 
 require_once "../includes/auth.php";
-require_once "../../config/database.php";
+require_once "../../config/db.php";
 
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 

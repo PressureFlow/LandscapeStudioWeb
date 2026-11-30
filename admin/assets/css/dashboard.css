@@ -628,3 +628,25 @@ td {
         flex-direction: column;
     }
 }
+
+.delete-button {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.delete-button:hover {
+    background: #b02a37;
+}
+
+.success-message {
+    background: #d1e7dd;
+    color: #0f5132;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
