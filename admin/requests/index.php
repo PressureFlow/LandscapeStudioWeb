@@ -1,6 +1,6 @@
 <?php
 require_once "../includes/auth.php";
-require_once "../../config/database.php";
+require_once "../../config/db.php";
 
 // Получаем фильтр статуса
 $status = $_GET['status'] ?? '';
