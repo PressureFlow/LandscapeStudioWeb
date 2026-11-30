@@ -15,7 +15,6 @@ body {
     min-height: 100vh;
 }
 
-/* Боковая панель */
 
 .sidebar {
     width: 250px;
@@ -71,7 +70,6 @@ body {
     gap: 8px;
 }
 
-/* Основная область */
 
 .admin-content {
     flex: 1;
@@ -103,7 +101,6 @@ body {
     font-weight: 600;
 }
 
-/* Статистика */
 
 .dashboard-stats {
     display: grid;
@@ -162,7 +159,6 @@ body {
     font-size: 27px;
 }
 
-/* Последние заявки */
 
 .recent-section {
     background: #fff;
@@ -325,7 +321,7 @@ td {
     color: #fff;
 }
 
-/* Страница просмотра заявки */
+
 
 .request-details {
     display: grid;
@@ -459,5 +455,94 @@ td {
 
     .detail-row strong {
         text-align: left;
+    }
+}
+
+.project-form-card {
+    max-width: 900px;
+    margin-top: 25px;
+    padding: 30px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.project-form-card h2 {
+    margin-bottom: 25px;
+    color: #344b36;
+    font-size: 21px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    margin-bottom: 9px;
+    color: #526b4d;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dce3d8;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #526b4d;
+    box-shadow: 0 0 0 3px rgba(82, 107, 77, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-group small {
+    margin-top: 7px;
+    color: #999;
+    font-size: 12px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-errors {
+    padding: 15px 20px;
+    margin-bottom: 25px;
+    background: #fff0f0;
+    border-radius: 8px;
+    color: #c62828;
+}
+
+.form-errors p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .project-form-card {
+        padding: 20px 15px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
     }
 }

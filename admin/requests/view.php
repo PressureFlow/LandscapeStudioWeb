@@ -3,19 +3,18 @@
 require_once "../includes/auth.php";
 require_once "../../config/db.php";
 
-// Проверяем ID заявки
+
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
 if ($id === false || $id === null || $id <= 0) {
     die("Заявка не найдена");
 }
 
-// Создаём CSRF-токен
+
 if (($_SESSION['csrf_token'] ?? null) === null) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
-// Обработка изменения заявки
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $token = $_POST['csrf_token'] ?? '';
@@ -48,7 +47,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     die("Ошибка обновления заявки");
 }
 
-// Получаем информацию о заявке
 $sql = "SELECT
             r.*,
             s.title AS service_title
