@@ -106,8 +106,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Редактирование услуги</title>
-
-    <link rel="stylesheet" href="../assets/css/admin.css">
+ 
     <link rel="stylesheet" href="../assets/css/dashboard.css">
 
     <link rel="stylesheet"
@@ -118,16 +117,51 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <div class="admin-layout">
 
-    <aside class="admin-sidebar">
-        <h2>LandscapeStudio</h2>
+    <aside class="sidebar">
 
-        <nav>
-            <a href="../index.php">Главная</a>
-            <a href="../requests/index.php">Заявки</a>
-            <a href="../projects/index.php">Проекты</a>
-            <a href="index.php" class="active">Услуги</a>
-            <a href="../logout.php">Выйти</a>
+        <div class="sidebar-logo">
+            <i class="fa-solid fa-leaf"></i>
+            <span>LandscapeStudio</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="../index.php">
+                <i class="fa-solid fa-house"></i>
+                Главная
+            </a>
+
+            <a href="index.php">
+                <i class="fa-solid fa-clipboard-list"></i>
+                Заявки
+            </a>
+
+            <a href="../projects/index.php">
+                <i class="fa-solid fa-images"></i>
+                Проекты
+            </a>
+
+            <a href="../services/index.php" class="active">
+                <i class="fa-solid fa-briefcase"></i>
+                Услуги
+            </a>
+
         </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="../../index.php">
+                <i class="fa-solid fa-globe"></i>
+                На сайт
+            </a>
+
+            <a href="../logout.php">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Выйти
+            </a>
+
+        </div>
+
     </aside>
 
     <main class="admin-main">
