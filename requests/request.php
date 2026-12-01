@@ -48,7 +48,7 @@ if(!$result){
             </p>
         </div>
             
-            <form action="submit_request.php" method="POST" class="request-form">
+            <form action="submit_request.php" method="POST" class="request-form" id="requestForm">
                 <div class="form-group">
                     <label>Ваше имя</label>
                     <input type="text" name="name" required maxlenght="100" placeholder="Введите имя">
@@ -85,5 +85,6 @@ if(!$result){
             <?php endif; ?>
         </div>
     </section>
+    <script src="../js/script.js" define></script>
 </body>
 </html>

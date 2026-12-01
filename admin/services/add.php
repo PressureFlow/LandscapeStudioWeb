@@ -97,50 +97,47 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <aside class="sidebar">
 
-        <div class="sidebar-logo">
-            <i class="fa-solid fa-leaf"></i>
-            <span>LandscapeStudio</span>
-        </div>
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-leaf"></i>
+                LandscapeStudio
+            </div>
 
-        <nav class="sidebar-nav">
+            <nav class="sidebar-nav">
 
-            <a href="../index.php">
-                <i class="fa-solid fa-house"></i>
-                Главная
-            </a>
+                <a href="../index.php">
+                    <i class="fa-solid fa-house"></i>
+                    Главная
+                </a>
 
-            <a href="index.php">
-                <i class="fa-solid fa-clipboard-list"></i>
-                Заявки
-            </a>
+                <a href="../requests/index.php">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    Заявки
+                </a>
 
-            <a href="../projects/index.php">
-                <i class="fa-solid fa-images"></i>
-                Проекты
-            </a>
+                <a href="../projects/index.php">
+                    <i class="fa-solid fa-images"></i>
+                    Проекты
+                </a>
 
-            <a href="../services/index.php" class="active">
-                <i class="fa-solid fa-briefcase"></i>
-                Услуги
-            </a>
+                <a href="index.php" class="active">
+                    <i class="fa-solid fa-briefcase"></i>
+                    Услуги
+                </a>
+            </nav>
+            <div class="sidebar-bottom">
 
-        </nav>
+                <a href="../../index.php">
+                    <i class="fa-solid fa-globe"></i>
+                    На сайт
+                </a>
 
-        <div class="sidebar-bottom">
+                <a href="../logout.php" class="sidebar-logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Выйти
+                </a>
+            </div>
 
-            <a href="../../index.php">
-                <i class="fa-solid fa-globe"></i>
-                На сайт
-            </a>
-
-            <a href="../logout.php">
-                <i class="fa-solid fa-right-from-bracket"></i>
-                Выйти
-            </a>
-
-        </div>
-
-    </aside>
+        </aside>
 
     <main class="admin-main">
 

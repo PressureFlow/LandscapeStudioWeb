@@ -25,6 +25,7 @@ if (!$projects) {
 
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -32,105 +33,111 @@ if (!$projects) {
     <title>Управление проектами</title>
     <link rel="stylesheet" href="../assets/css/dashboard.css">
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
 
-<div class="admin-layout">
+    <div class="admin-layout">
 
-    <aside class="sidebar">
+        <aside class="sidebar">
 
-        <div class="sidebar-logo">
-            <i class="fa-solid fa-leaf"></i>
-            LandscapeStudio
-        </div>
-
-        <nav class="sidebar-nav">
-
-            <a href="../index.php">
-                <i class="fa-solid fa-chart-line"></i>
-                Главная
-            </a>
-
-            <a href="../requests/index.php">
-                <i class="fa-solid fa-envelope"></i>
-                Заявки
-            </a>
-
-            <a href="index.php" class="active">
-                <i class="fa-solid fa-image"></i>
-                Проекты
-            </a>
-
-            <a href="../services/index.php">
-                <i class="fa-solid fa-seedling"></i>
-                Услуги
-            </a>
-
-            <a href="../../index.php">
-                <i class="fa-solid fa-globe"></i>
-                На сайт
-            </a>
-
-        </nav>
-
-        <a href="../logout.php" class="sidebar-logout">
-            <i class="fa-solid fa-right-from-bracket"></i>
-            Выйти
-        </a>
-
-    </aside>
-
-
-    <main class="admin-main">
-
-        <header class="admin-header">
-
-            <div>
-                <h1>Проекты</h1>
-                <p>Управление портфолио студии</p>
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-leaf"></i>
+                <span>LandscapeStudio</span>
             </div>
 
-            <a href="add.php" class="add-button">
-                <i class="fa-solid fa-plus"></i>
-                Добавить проект
-            </a>
+            <nav class="sidebar-nav">
 
-        </header>
+                <a href="../index.php">
+                    <i class="fa-solid fa-house"></i>
+                    Главная
+                </a>
 
+                <a href="../requests/index.php">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    Заявки
+                </a>
 
-        <section class="admin-table-section">
+                <a href="index.php" class="active">
+                    <i class="fa-solid fa-images"></i>
+                    Проекты
+                </a>
 
-            <div class="table-header">
-                <h2>Все проекты</h2>
-                <span>Всего: <?= $projects->num_rows ?></span>
+                <a href="../services/index.php">
+                    <i class="fa-solid fa-briefcase"></i>
+                    Услуги
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="../../index.php">
+                    <i class="fa-solid fa-globe"></i>
+                    На сайт
+                </a>
+
+                <a href="../logout.php" class="sidebar-logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Выйти
+                </a>
             </div>
 
-            <div class="table-responsive">
 
-                <table class="admin-table">
 
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Название</th>
-                            <th>Местоположение</th>
-                            <th>Стиль</th>
-                            <th>Площадь</th>
-                            <th>Статус</th>
-                            <th>Действия</th>
-                        </tr>
-                    </thead>
+        </aside>
 
-                    <tbody>
 
-                        <?php while ($project = $projects->fetch_assoc()): ?>
+        <main class="admin-main">
+
+            <header class="admin-header">
+
+                <div>
+                    <h1>Проекты</h1>
+                    <p>Управление портфолио студии</p>
+                </div>
+
+                <a href="add.php" class="add-button">
+                    <i class="fa-solid fa-plus"></i>
+                    Добавить проект
+                </a>
+
+            </header>
+
+
+            <section class="admin-table-section">
+
+                <div class="table-header">
+                    <h2>Все проекты</h2>
+                    <span>Всего:
+                        <?= $projects->num_rows ?>
+                    </span>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Название</th>
+                                <th>Местоположение</th>
+                                <th>Стиль</th>
+                                <th>Площадь</th>
+                                <th>Статус</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <?php while ($project = $projects->fetch_assoc()): ?>
 
                             <tr>
 
-                                <td><?= (int)$project['id'] ?></td>
+                                <td>
+                                    <?= (int)$project['id'] ?>
+                                </td>
 
                                 <td>
                                     <?= htmlspecialchars($project['title']) ?>
@@ -151,41 +158,41 @@ if (!$projects) {
                                 <td>
                                     <?php if ((int)$project['is_published'] === 1): ?>
 
-                                        <span class="status-badge status-done">
-                                            Опубликован
-                                        </span>
+                                    <span class="status-badge status-done">
+                                        Опубликован
+                                    </span>
 
                                     <?php else: ?>
 
-                                        <span class="status-badge status-new">
-                                            Черновик
-                                        </span>
+                                    <span class="status-badge status-new">
+                                        Черновик
+                                    </span>
 
                                     <?php endif; ?>
                                 </td>
 
                                 <td>
-                                    <a href="edit.php?id=<?= (int)$project['id'] ?>"
-                                       class="view-link">
+                                    <a href="edit.php?id=<?= (int)$project['id'] ?>" class="view-link">
                                         Редактировать
                                     </a>
                                 </td>
 
                             </tr>
 
-                        <?php endwhile; ?>
+                            <?php endwhile; ?>
 
-                    </tbody>
+                        </tbody>
 
-                </table>
+                    </table>
 
-            </div>
+                </div>
 
-        </section>
+            </section>
 
-    </main>
+        </main>
 
-</div>
+    </div>
 
 </body>
+
 </html>

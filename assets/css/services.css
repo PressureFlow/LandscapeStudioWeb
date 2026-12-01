@@ -53,6 +53,24 @@
     gap: 24px;
 }
 
+/* Карточки услуг и проектов */
+
+.service-card,
+.portfolio-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 185px;
+}
+
+/* Ссылка всегда прижата к низу */
+
+.service-card a,
+.portfolio-card a {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
 .service-card {
     background: #fff;
     border: 1px solid #e0e5de;

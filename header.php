@@ -5,12 +5,11 @@
                 <span></span><span></span><span></span>
             </button>
             <nav class="nav" id="nav">
-                <a href="/LandscapeStudio/index.php">Главная</a>
-                <a href="/LandscapeStudio/portfolio.php">Портфолио</a>
-                <a href="/LandscapeStudio/services/services.php">Услуги</a>
-                <a href="/LandscapeStudio/contacts.php">Контакты</a>
-                <a href="admin/login.php" class="btn-outline">Админ-панель</a>
-                <a href="/LandscapeStudio/requests/request.php" class="btn">Оставить заявку</a>
+                <a href="<?= BASE_URL ?>/index.php">Главная</a>
+                <a href="<?= BASE_URL ?>/portfolio.php">Портфолио</a>
+                <a href="<?= BASE_URL ?>/services/services.php">Услуги</a>
+                <a href="<?= BASE_URL ?>/contacts.php">Контакты</a>
+                <a href="<?= BASE_URL ?>/requests/request.php" class="btn">Оставить заявку</a>
             </nav>
         </div>
     </header>

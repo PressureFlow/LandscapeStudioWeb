@@ -123,46 +123,50 @@ if (($_SESSION['csrf_token'] ?? null) === null) {
 
     <aside class="sidebar">
 
-        <div class="sidebar-logo">
-            <i class="fa-solid fa-leaf"></i>
-            LandscapeStudio
-        </div>
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-leaf"></i>
+                <span>LandscapeStudio</span>
+            </div>
 
-        <nav class="sidebar-nav">
+            <nav class="sidebar-nav">
 
-            <a href="../index.php">
-                <i class="fa-solid fa-chart-line"></i>
-                Главная
-            </a>
+                <a href="../index.php">
+                    <i class="fa-solid fa-house"></i>
+                    Главная
+                </a>
 
-            <a href="../requests/index.php">
-                <i class="fa-solid fa-envelope"></i>
-                Заявки
-            </a>
+                <a href="../requests/index.php">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    Заявки
+                </a>
 
-            <a href="index.php" class="active">
-                <i class="fa-solid fa-image"></i>
-                Проекты
-            </a>
+                <a href="index.php" class="active">
+                    <i class="fa-solid fa-images"></i>
+                    Проекты
+                </a>
 
-            <a href="../services/index.php">
-                <i class="fa-solid fa-seedling"></i>
-                Услуги
-            </a>
+                <a href="../services/index.php">
+                    <i class="fa-solid fa-briefcase"></i>
+                    Услуги
+                </a>
+            </nav>
 
-            <a href="../../index.php">
-                <i class="fa-solid fa-globe"></i>
-                На сайт
-            </a>
 
-        </nav>
+            <div class="sidebar-bottom">
+                <a href="../../index.php">
+                    <i class="fa-solid fa-globe"></i>
+                    На сайт
+                </a>
 
-        <a href="../logout.php" class="sidebar-logout">
-            <i class="fa-solid fa-right-from-bracket"></i>
-            Выйти
-        </a>
+                <a href="../logout.php" class="sidebar-logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Выйти
+                </a>
+            </div>
 
-    </aside>
+
+
+        </aside>
 
 
     <main class="admin-main">
